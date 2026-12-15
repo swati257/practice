@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare+ | Smart Hospital Bed Availability</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f8fb;
+    color: #263746;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: #087e8b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #055e68;
+    padding: 14px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b9f4f5;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #d9f2f4, #edf8fc);
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h2 {
+    color: #087e8b;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+/* COMMON SECTION */
+section {
+    padding: 35px 8%;
+}
+
+section h2 {
+    color: #087e8b;
+    margin-bottom: 18px;
+}
+
+.info, .search-box, .card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.info p {
+    text-align: justify;
+}
+
+/* BUTTON */
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: #055e68;
+}
+
+/* INPUTS */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #cbd5dc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #8dd6dc;
+    border-color: #087e8b;
+}
+
+/* HOSPITAL RESULTS */
+#results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    border-top: 4px solid #087e8b;
+}
+
+.card h3 {
+    color: #087e8b;
+    margin-bottom: 12px;
+}
+
+.card p {
+    margin: 7px 0;
+}
+
+.available {
+    color: #168447;
+    font-weight: bold;
+}
+
+/* FEATURES */
+.feature-list {
+    padding-left: 22px;
+}
+
+.feature-list li {
+    margin: 8px 0;
+}
+
+/* FOOTER */
+footer {
+    background: #055e68;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+/* MOBILE DESIGN */
+@media(max-width: 650px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+        font-size: 13px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    section {
+        padding: 25px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>MediCare+</h1>
+    <p>Smart Hospital Bed Availability System</p>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#problem">Problem</a>
+    <a href="#features">Features</a>
+    <a href="#search">Search Beds</a>
+    <a href="#ai">AI Prediction</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <h2>Find Hospital Beds Easily</h2>
+    <p>One Platform to Search Hospital Bed Availability</p>
+    <a href="#search">
+        <button>Search Hospital Beds</button>
+    </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="info">
+        <h2>About MediCare+</h2>
+        <p>
+        MediCare+ is a smart web-based hospital bed availability
+        system designed to help patients and their families
+        find hospitals with available beds. Users can search
+        hospitals according to city, medical department and
+        bed type. The system provides information about
+        General, ICU and Oxygen beds.
+                </p>
+    </div>
+</section>
+
+<!-- PROBLEM STATEMENT -->
+<section id="problem">
+    <div class="info">
+        <h2>Problem Statement</h2>
+        <p>
+        During medical emergencies, patients and their families
+        face difficulties finding available hospital beds.
+        They need to contact multiple hospitals to check
+        bed availability. This process wastes valuable time
+        and creates stress during emergency situations.
+        </p>
+
+        <br>
+
+        <h2>Proposed Solution</h2>
+        <p>
+        MediCare+ provides a centralized platform where
+        patients can search hospitals according to location,
+        department and bed type. It displays available
+        General, ICU and Oxygen beds. AI and Machine Learning
+        can also help predict future hospital bed demand.
+        </p>
+
+        <br>
+
+        <h2>Objectives</h2>
+        <p>
+        The main objectives are to reduce searching time,
+        provide centralized hospital information, support
+        emergency decisions and help hospitals manage
+        their bed resources efficiently.
+        </p>
+
+        <br>
+
+        <h2>Working of the System</h2>
+        <p>
+        The user enters a city, selects a medical department
+        and chooses a bed type. The JavaScript search function
+        checks hospital records and displays matching results.
+        In the future, hospital administrators can update
+        bed information through a database.
+        </p>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+    <div class="info">
+        <h2>System Features</h2>
+
+        <ul class="feature-list">
+            <li>Search hospitals by city.</li>
+            <li>Search by medical department.</li>
+            <li>Check General Bed Availability.</li>
+            <li>Check ICU Bed Availability.</li>
+            <li>Check Oxygen Bed Availability.</li>
+            <li>AI-Based Bed Demand Prediction (future module).</li>
+            <li>Patient Enquiry Form.</li>
+            <li>Simple and Mobile-Friendly Interface.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- HOSPITAL SEARCH -->
+<section id="search">
+
+    <h2>Search Hospital Beds</h2>
+
+    <div class="search-box">
+
+        <label>Enter City</label>
+        <input type="text" id="city"
+        placeholder="Example: Ahilyanagar">
+
+        <label>Select Department</label>
+        <select id="department">
+            <option value="">All Departments</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Orthopedic">Orthopedic</option>
+        </select>
+
+        <label>Select Bed Type</label>
+        <select id="bedType">
+            <option value="">All Bed Types</option>
+            <option value="general">General Bed</option>
+            <option value="icu">ICU Bed</option>
+            <option value="oxygen">Oxygen Bed</option>
+        </select>
+
+        <button onclick="searchHospital()">Search Beds</button>
+<button onclick="resetSearch()">Reset</button>
+
+    </div>
+
+    <div id="results">
+        <p>Enter search details and click Search Beds.</p>
+    </div>
+
+</section>
+
+<!-- AI PREDICTION -->
+<section id="ai">
+    <div class="info">
+
+        <h2>AI-Based Bed Demand Prediction</h2>
+
+        <p>
+        Artificial Intelligence and Machine Learning can
+        analyze historical hospital admission data, seasonal
+        diseases, previous bed usage and patient trends to
+        estimate future hospital bed requirements.
+        </p>
+
+        <br>
+
+        <h3>Possible AI/ML Modules</h3>
+
+        <ul class="feature-list">
+            <li>Bed Demand Prediction using Linear Regression.</li>
+            <li>Bed Shortage Detection using Decision Tree.</li>
+            <li>Hospital Admission Forecasting.</li>
+            <li>Seasonal Bed Demand Analysis.</li>
+        </ul>
+
+        <button onclick="predictDemand()">Predict Bed Demand</button>
+
+        <h3 id="predictionResult"></h3>
+
+        <p>
+        Note: This button currently displays a demonstration
+        message. A real prediction needs historical data
+        and a trained Machine Learning model.
+        </p>
+
+    </div>
+</section>
+
+<!-- PATIENT ENQUIRY -->
+<section id="contact">
+
+    <div class="info">
+
+        <h2>Patient Enquiry Form</h2>
+
+        <form id="enquiryForm">
+
+            <label>Patient Name</label>
+            <input type="text" id="patientName"
+            placeholder="Enter Patient Name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="phone"
+            placeholder="Enter 10 Digit Mobile Number"
+            pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Message</label>
+            <textarea id="message"
+            placeholder="Enter Your Enquiry"
+            rows="4" required></textarea>
+
+            <button type="submit">Submit Enquiry</button>
+
+        </form>
+
+        <p id="enquiryResult"></p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>MediCare+</h3>
+    <p>Smart Hospital Bed Availability System</p>
+    <p>© 2026 MediCare+. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// DEMONSTRATION HOSPITAL DATA
+
+const hospitals = [
+
+{
+    name: "City Care Hospital",
+    city: "Ahilyanagar",
+    department: "Cardiology",
+    general: 20,
+    icu: 5,
+    oxygen: 8
+},
+
+{
+    name: "Life Line Hospital",
+    city: "Ahilyanagar",
+    department: "Neurology",
+    general: 15,
+    icu: 3,
+    oxygen: 6
+},
+
+{
+    name: "Sunrise Hospital",
+    city: "Pune",
+    department: "Orthopedic",
+    general: 12,
+    icu: 4,
+    oxygen: 7
+},
+
+{
+    name: "Care Plus Hospital",
+    city: "Pune",
+    department: "Cardiology",
+    general: 18,
+    icu: 6,
+    oxygen: 9
+}
+
+];
+
+
+// HOSPITAL SEARCH FUNCTION
+
+function searchHospital() {
+
+    let city = document.getElementById("city")
+        .value.trim().toLowerCase();
+
+    let department = document.getElementById("department")
+        .value;
+
+    let bedType = document.getElementById("bedType")
+        .value;
+
+    let results = document.getElementById("results");
+
+    let filtered = hospitals.filter(function(h) {
+
+        let cityMatch =
+            !city || h.city.toLowerCase().includes(city);
+
+        let departmentMatch =
+            !department || h.department === department;
+
+        let bedMatch =
+            !bedType || h[bedType] > 0;
+
+        return cityMatch && departmentMatch && bedMatch;
+
+    });
+
+    results.innerHTML = "";
+
+    if (filtered.length === 0) {
+
+        results.innerHTML =
+        "<p>No matching hospitals found. Try another search.</p>";
+
+        return;
+    }
+
+    filtered.forEach(function(h) {
+
+        results.innerHTML += `
+
+        <div class="card">
+
+            <h3>${h.name}</h3>
+
+            <p><b>City:</b> ${h.city}</p>
+
+            <p><b>Department:</b> ${h.department}</p>
+
+            <p><b>General Beds:</b>
+            <span class="available">${h.general}</span></p>
+
+            <p><b>ICU Beds:</b>
+            <span class="available">${h.icu}</span></p>
+
+            <p><b>Oxygen Beds:</b>
+            <span class="available">${h.oxygen}</span></p>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+// RESET SEARCH FUNCTION
+
+function resetSearch() {
+
+    document.getElementById("city").value = "";
+
+    document.getElementById("department").value = "";
+
+    document.getElementById("bedType").value = "";
+
+    document.getElementById("results").innerHTML =
+    "<p>Enter search details and click Search Beds.</p>";
+
+}
+
+
+// AI PREDICTION DEMONSTRATION
+
+function predictDemand() {
+
+    document.getElementById("predictionResult").innerText =
+    "Demo Result: Hospital bed demand may increase. Real AI prediction requires historical data and a trained model.";
+
+}
+
+
+// PATIENT ENQUIRY FUNCTION
+
+document.getElementById("enquiryForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("patientName")
+        .value.trim();
+
+    let phone = document.getElementById("phone")
+        .value.trim();
+
+    let message = document.getElementById("message")
+        .value.trim();
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        alert("Please enter a valid 10-digit mobile number.");
+
+        return;
+    }
+
+    document.getElementById("enquiryResult").innerText =
+    "Thank you " + name +
+    "! Your demo enquiry has been submitted.";
+
+    document.getElementById("enquiryForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>
