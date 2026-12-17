@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MediCare+ Hospital System</title>
+<style>
+body{font-family:Arial;margin:0;background:#f0f7fa;color:#263746}
+header,footer{background:#087e8b;color:white;text-align:center;padding:15px}
+nav{background:#055e68;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px}
+section{padding:20px;max-width:800px;margin:auto}
+.card{background:white;padding:18px;margin:12px 0;border-radius:8px;box-shadow:0 2px 6px #ccc}
+input,select,textarea,button{width:100%;padding:11px;margin:7px 0;box-sizing:border-box}
+button{background:#087e8b;color:white;border:0;cursor:pointer}
+#message{color:green;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MediCare+</h1>
+<p>Hospital Bed Availability System</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#search">Search Beds</a>
+<a href="#hospitals">Hospitals</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Welcome to MediCare+</h2>
+<p>Find available hospital beds easily.</p>
+</div>
+</section>
+
+<section id="search">
+<h2>Search Hospital Beds</h2>
+<div class="card">
+<input id="city" placeholder="Enter City">
+
+<select id="department">
+<option value="">All Departments</option>
+<option>Cardiology</option>
+<option>Neurology</option>
+<option>Orthopedic</option>
+</select>
+
+<select id="bed">
+<option value="">All Bed Types</option>
+<option value="general">General</option>
+<option value="icu">ICU</option>
+<option value="oxygen">Oxygen</option>
+</select>
+
+<button onclick="searchHospital()">Search</button>
+<button onclick="resetSearch()">Reset</button>
+</div>
+<div id="results"></div>
+</section>
+
+<section id="hospitals">
+<h2>Hospitals</h2>
+<div class="card">
+<p>City Care Hospital - Ahilyanagar</p>
+<p>Life Line Hospital - Ahilyanagar</p>
+<p>Sunrise Hospital - Pune</p>
+</div>
+</section>
+
+<section id="contact">
+<div class="card">
+<h2>Patient Enquiry</h2>
+<form id="enquiry">
+<input id="name" placeholder="Patient Name" required>
+<input id="phone" type="tel" placeholder="Mobile Number" pattern="[0-9]{10}" required>
+<textarea placeholder="Your Message" required></textarea>
+<button type="submit">Submit</button>
+</form>
+<p id="message"></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 MediCare+ Hospital System</p>
+</footer>
+
+<script>
+const hospitals = [
+{name:"City Care Hospital",city:"Ahilyanagar",dept:"Cardiology",general:20,icu:5,oxygen:8},
+{name:"Life Line Hospital",city:"Ahilyanagar",dept:"Neurology",general:15,icu:3,oxygen:6},
+{name:"Sunrise Hospital",city:"Pune",dept:"Orthopedic",general:12,icu:4,oxygen:7}
+];
+
+function searchHospital(){
+let city=document.getElementById("city").value.trim().toLowerCase();
+let dept=document.getElementById("department").value;
+let bed=document.getElementById("bed").value;
+
+let data=hospitals.filter(h=>
+(!city || h.city.toLowerCase().includes(city)) &&
+(!dept || h.dept===dept) &&
+(!bed || h[bed]>0)
+);
+
+let results=document.getElementById("results");
+
+if(data.length>0){
+results.innerHTML="<h3>Found "+data.length+" Hospitals</h3>";
+data.forEach(h=>{
+results.innerHTML+=`
+<div class="card">
+<h3>${h.name}</h3>
+<p>City: ${h.city}</p>
+<p>Department: ${h.dept}</p>
+<p>General Beds: ${h.general}</p>
+<p>ICU Beds: ${h.icu}</p>
+<p>Oxygen Beds: ${h.oxygen}</p>
+</div>`;
+});
+}else{
+results.innerHTML="<h3>No Hospital Found!</h3>";
+}
+}
+
+function resetSearch(){
+document.getElementById("city").value="";
+document.getElementById("department").value="";
+document.getElementById("bed").value="";
+document.getElementById("results").innerHTML="";
+}
+
+document.getElementById("enquiry").addEventListener("submit",function(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+document.getElementById("message").innerText=
+"Thank you "+name+"! Your enquiry has been submitted successfully.";
+this.reset();
+});
+</script>
+
+</body>
+</html>
